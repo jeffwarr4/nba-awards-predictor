@@ -14,6 +14,10 @@
 #      It exits 0 with skipped=true when no games were played since the last board
 #      (before opening night, after the regular season); every later step is skipped.
 #   3. Fails loudly if the top-10 board is empty
+#   3b. Board checks (src/checks/): freshness, exclusion log, independent coverage (ESPN). Scoring
+#      (--no-publish), checks, then publishing (--publish-only) are separate steps; a FAIL stops
+#      everything after it (publish, reel, legacy feed, commit, Pages) and emails the summary.
+#      The no-new-games skip is checked against ESPN's scoreboard too. WARNs never block.
 #   4. Renders the weekly reel (MP4 + narration script) and uploads the MP4 to the
 #      "reel-latest" release; both steps are continue-on-error
 #   5. Builds the Canva flats, copies the legacy feed to docs/nba/mvp/, deploys Pages
@@ -25,6 +29,7 @@
 #
 # Secrets (repo Settings → Secrets → Actions):
 #   ANTHROPIC_API_KEY — chips, Whys, caption and reel script; without it those steps are skipped
+#   RESEND_API_KEY, SOCIAL_EMAIL_TO — the failed-checks email (same values as stinger-website's); skipped without
 # ---------------------------------------------------------------
 
 name: NBA MVP Weekly Refresh
@@ -125,13 +130,14 @@ jobs:
             "https://jeffwarr4.github.io/nba-awards-predictor/nba/mvp/web_current_top10.csv" \
             || cp data/processed/seeds/mvp_prior_top10_seed.csv data/processed/outputs/web_prior_top10.csv
 
-      - name: Run current-season predictions + weekly board
+      # Scoring only: board CSVs, the legacy feed files and the checks' inputs (predictions/{year}/checks/).
+      # Nothing is published yet. On the no-new-games skip it checks ESPN's scoreboard first: a stale schedule
+      # page fails here (output checks_failed) instead of skipping quietly.
+      - name: Score the weekly board
         id: predict
-        run: python -m src.predict_current ${{ github.event.inputs.force == 'true' && '--force' || '' }}
+        run: python -m src.predict_current --no-publish ${{ github.event.inputs.force == 'true' && '--force' || '' }}
         env:
           PYTHONIOENCODING: utf-8
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          STINGER_ASSETS_DIR: ${{ github.workspace }}/stinger-assets
 
       # predict_current exits non-zero before writing on an empty or short board;
       # this double-checks the file it wrote so a silent regression can't publish a header-only CSV.
@@ -146,6 +152,24 @@ jobs:
             echo "::error::Top-10 MVP board is empty"
             exit 1
           fi
+
+      # Freshness, exclusion log, independent coverage (src/checks/). A FAIL exits non-zero, so nothing below
+      # publishes (chips, graphics, reel, legacy feed, commit, Pages); WARNs don't stop anything. The summary goes
+      # to this job's summary page; the weekly social-draft email carries it too. Never --skip-checks here.
+      - name: Board checks
+        id: checks
+        if: steps.predict.outputs.skipped != 'true'
+        run: python -m src.checks.run_checks
+        env:
+          PYTHONIOENCODING: utf-8
+
+      - name: Publish (candidates, chips, graphics, caption)
+        if: steps.predict.outputs.skipped != 'true'
+        run: python -m src.predict_current --publish-only
+        env:
+          PYTHONIOENCODING: utf-8
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          STINGER_ASSETS_DIR: ${{ github.workspace }}/stinger-assets
 
       # A player new to the slides (ranks 1-15) has no headshot until stinger-assets' daily sync, which only
       # sees him after this run commits. Fetch any missing ones now (this sport's ESPN rosters only, ~25 s;
@@ -255,3 +279,22 @@ jobs:
         if: steps.predict.outputs.skipped != 'true'
         id: deployment
         uses: actions/deploy-pages@v5
+
+      # A FAIL means no commit, so no social draft and no weekly email: send the checks summary directly (Resend,
+      # the social drafts' channel; skipped without the secrets) and keep checks/ as a run artifact. Covers both a
+      # failed checks step and a failed no-new-games skip (the scoring step's checks_failed output).
+      - name: Email the failed checks
+        if: failure() && (steps.checks.outcome == 'failure' || steps.predict.outputs.checks_failed == 'true')
+        run: python -m src.checks.notify
+        env:
+          PYTHONIOENCODING: utf-8
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SOCIAL_EMAIL_TO: ${{ secrets.SOCIAL_EMAIL_TO }}
+
+      - name: Upload the failed checks
+        if: failure() && (steps.checks.outcome == 'failure' || steps.predict.outputs.checks_failed == 'true')
+        uses: actions/upload-artifact@v7
+        with:
+          name: nba-checks-${{ github.run_number }}
+          path: predictions/*/checks/
+          retention-days: 90

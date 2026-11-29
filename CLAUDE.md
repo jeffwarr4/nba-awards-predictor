@@ -15,7 +15,7 @@ the evaluation, backtests and decisions are in `docs/nba-2026-evaluation-and-pla
 - Run everything as a module from the repo root (`python -m src.predict_current`); imports rely on it.
 - `ANTHROPIC_API_KEY` enables chips, Whys and the caption; without it they are skipped with a warning.
   `STINGER_ASSETS_DIR` overrides the default `../stinger-assets` for headshots/logos.
-- No tests or linters.
+- Tests: `python -m pytest tests/` (pytest isn't in requirements.txt; `pip install pytest` in the venv). No linters.
 
 ## Commands
 
@@ -24,6 +24,10 @@ the evaluation, backtests and decisions are in `docs/nba-2026-evaluation-and-pla
 python -m src.predict_current
 python -m src.predict_current --outdir <scratch> --no-publish   # board CSVs only, elsewhere; no legacy feed
 python -m src.predict_current --force                           # rebuild even with no new games
+python -m src.checks.run_checks [--outdir DIR] [--as-of YYYY-MM-DD]  # board checks on a scored board
+python -m src.predict_current --publish-only                    # publish a board --no-publish wrote, once checked
+python -m src.predict_current --outdir <scratch> --skip-checks  # local only: no checks, no publish gate
+python -m tests.replay_pca --outdir <scratch>                   # stale site, stale stats, join miss: all must FAIL
 
 # Re-run one publish step from the latest board
 python -m src.publish.render_graphics
@@ -207,10 +211,37 @@ Headshots: `nba/headshots/{player_key}.png`. Logos: `nba/logos/{team}.png`, lowe
 at 11:37 UTC (or manually), and the weekly workflow fetches any missing ranks 1–15 headshot in-run (`sync_espn_headshots.py fetch --strict`,
 re-rendering if it downloaded one; the run fails before committing if one can't be found). The runner is case-sensitive; Windows isn't.
 
+**Board checks (`src/checks/`, Nov 2026, port of nfl-awards-predictor's).** Added after MLB's 2026 board missed
+Pete Crow-Armstrong (the eventual unanimous MVP) until Aug 5: an exclusion bug plus stale data that nothing
+noticed. Three checks run between scoring and publishing; a FAIL blocks publishing, a WARN never does. Knobs are
+"Board checks" in `config.py`. The independent source is ESPN (Basketball-Reference is the model's own feed).
+- `freshness.py`: `stats_through` may trail the last date whose regular-season games are all final on ESPN's
+  scoreboard by at most `FRESHNESS_MAX_LAG_DAYS` (1), and the stats' sha256 must differ from the previous run's
+  once ESPN shows newer games. **It also runs on the no-new-games skip** (`run_checks.skip_check`): before, a
+  stale schedule page would have skipped the board quietly. Scoreboard down: WARN plus a calendar fallback.
+- `exclusions.py`: `predict_current.filter_eligible` applies `eligible()` one rule at a time and logs each drop
+  (an assert keeps it identical to `eligible()`); `season_players(dropped=...)` reports per-game rows with no
+  player_id. Configured: `min_team_game_share`, `min_minutes`, `cannot_reach_games`, `manual`
+  (`EXCLUDE_PLAYERS`), `league_average_row`. Anything else (`team_record_join_miss`, `missing_stats`,
+  `missing_player_id`, `zero_team_games`) is a WARN, and a FAIL for a player on last week's board, matched by
+  `player_key` (the snapshot has no id) or, for a trade, the key's name part. **A new eligibility rule must go
+  through `log.drop` in `filter_eligible`.**
+- `coverage.py`: top 5 by points per game and by NBA efficiency per game (EFF; ESPN has no PER/BPM) from ESPN's
+  stats JSON, among players with ≥ 60% of the most games; ESPN team codes mapped by `COVERAGE_TEAM_CODES`. FAIL:
+  excluded for an unconfigured reason or not in the feed; RULE: a configured exclusion; WARN: rank > 15 (26
+  finished seasons: 11 with a WARN, 0.58 a season, mostly big numbers on bad teams).
+- Outputs in `predictions/{season}/checks/` (`checks_latest.json/.md`, `exclusions_latest.csv`, `pool_latest.csv`,
+  `inputs_latest.json` with `previous_run`). `--publish-only` refuses unless the checks passed for this exact board
+  (week + updated_utc). There's no week replay (Basketball-Reference is season-to-date), so `tests/replay_pca.py`
+  moves stats_through back a week to simulate stale data. The weekly summary reaches Jeff in the social-draft
+  email; on a FAIL the workflow emails it (`src/checks/notify.py`, Resend).
+
 ## Automation
 
-`.github/workflows/nba_mvp_weekly_pages.yml`: started Saturdays 15:17 UTC by the stinger-scheduler Cloudflare Worker (`stinger-website/scheduler`); October–April; its own cron (Saturdays 17:17 UTC) is a late backup. Plus manual dispatch (`force` input). Checks out stinger-assets as a sibling, runs `predict_current` with the
-`ANTHROPIC_API_KEY` secret, fails on an empty board, builds the Canva flats, copies the legacy feed to `docs/nba/mvp/`,
+`.github/workflows/nba_mvp_weekly_pages.yml`: started Saturdays 15:17 UTC by the stinger-scheduler Cloudflare Worker (`stinger-website/scheduler`); October–April; its own cron (Saturdays 17:17 UTC) is a late backup. Plus manual dispatch (`force` input). Checks out stinger-assets as a sibling, scores with `predict_current --no-publish`, fails on an empty board,
+runs the board checks (a FAIL, or a failed no-new-games skip, stops every later step and runs `src.checks.notify`,
+which needs the `RESEND_API_KEY` + `SOCIAL_EMAIL_TO` secrets), publishes with `--publish-only` and the
+`ANTHROPIC_API_KEY` secret, builds the Canva flats, copies the legacy feed to `docs/nba/mvp/`,
 uploads artifacts, commits `predictions/` and `docs/nba/mvp/*.csv` (plus `git add -f` of `.prev_board_mvp.csv`) with
 `[skip ci]`, and deploys Pages. Skipped runs (no new games) do none of that. The model is not retrained in CI.
 

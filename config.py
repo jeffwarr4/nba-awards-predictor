@@ -83,3 +83,45 @@ REEL_TEAM_SWING = 0.25
 REEL_NICKNAMES = {"Giannis Antetokounmpo": "Giannis", "Victor Wembanyama": "Wemby",
                   "Shai Gilgeous-Alexander": "SGA", "Luka Doncic": "Luka"}
 ARCHIVES_TO_KEEP = 4
+
+# ── Board checks (src/checks/) ────────────────────────────────────
+# Three guardrails run after scoring and before anything publishes (chips, graphics, commit, Pages, reel), added Nov
+# 2026 after MLB's 2026 board missed Pete Crow-Armstrong (the eventual unanimous MVP) until Aug 5: an exclusion bug
+# plus stale data that nothing noticed. Port of nfl-awards-predictor's checks. A FAIL stops the publish steps; WARNs
+# are listed for review and never block. Outputs: predictions/{season}/checks/. `--skip-checks` is local only.
+CHECKS_DIRNAME = "checks"
+CHECKS_CACHE   = DATA_DIR / "raw" / "checks_cache"   # independent-source responses, per fetch date (gitignored)
+
+# 1. Freshness: stats_through (Basketball-Reference) may trail the last date with completed games on ESPN's
+# scoreboard (independent) by at most this many days; and the stats must change once new games have been played.
+# Also checked on the no-new-games skip, so a stale schedule page can't skip the board quietly.
+FRESHNESS_MAX_LAG_DAYS     = 1
+FRESHNESS_SCOREBOARD_URL   = "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard?dates={yyyymmdd}"
+FRESHNESS_LOOKBACK_DAYS    = 14     # days searched back for completed games (covers the All-Star break)
+FRESHNESS_FALLBACK_MAX_DAYS = 5     # scoreboard down: WARN if stats_through is older than this (wall clock)
+FRESHNESS_CROSSCHECK_GAMES = 1      # WARN if ESPN shows this many more games for most matched leaders
+
+# 2. Exclusions: every player dropped from the pool is logged with the rule. Configured: MIN_TEAM_GAME_SHARE,
+# MIN_MINUTES, ELIGIBLE_GAMES (can't reach), this list (Basketball-Reference player_id -> reason), and the per-game
+# table's "League Average" row. Anything else (a standings join miss, a missing id) is flagged, and FAILs for a
+# player on last week's board.
+EXCLUDE_PLAYERS: dict = {}
+
+# 3. Coverage: top COVERAGE_TOP_N by points per game and by NBA efficiency per game (EFF = PTS+REB+AST+STL+BLK -
+# missed FG - missed FT - TOV; ESPN has no PER/BPM) from ESPN's stats JSON (independent of Basketball-Reference),
+# among players with at least COVERAGE_MIN_GAMES_SHARE of the most games played in the fetched set.
+COVERAGE_SOURCE_URL = ("https://site.web.api.espn.com/apis/common/v3/sports/basketball/nba/statistics/byathlete"
+                       "?season={season}&seasontype=2&limit={limit}&sort={sort}:desc")
+COVERAGE_FETCH_LIMIT = 50
+COVERAGE_STATS = {                  # stat: (label, ESPN sort keys fetched (union), value formula in coverage.py)
+    "ppg": ("Points per game", ("offensive.avgPoints",), "ppg"),
+    "eff": ("Efficiency per game", ("offensive.avgPoints", "general.avgRebounds"), "eff"),
+}
+COVERAGE_MIN_GAMES_SHARE = 0.60
+COVERAGE_TOP_N     = 5
+COVERAGE_WARN_RANK = {"ppg": 15, "eff": 15}   # per stat; None = presence only
+COVERAGE_TEAM_CODES = {"GS": "GSW", "NY": "NYK", "SA": "SAS", "NO": "NOP", "UTAH": "UTA", "WSH": "WAS"}  # ESPN -> board
+COVERAGE_ALIASES: dict = {}         # ESPN display name -> Basketball-Reference name
+CHECKS_USER_AGENT  = "awards-checks/1.0 (python-requests; weekly, a few requests)"
+CHECKS_REQUEST_GAP_S = 1.0
+CHECKS_TIMEOUT_S     = 20
