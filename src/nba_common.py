@@ -36,14 +36,17 @@ def _is_multi(team: str) -> bool:
     return team in MULTI_TEAM or (len(team) == 3 and team[0].isdigit() and team.endswith("TM"))
 
 
-def collapse_multi_team(rows: list[dict]) -> list[dict]:
+def collapse_multi_team(rows: list[dict], dropped: list | None = None) -> list[dict]:
     """One row per player. A traded player keeps his season-total row (2TM/TOT),
     labelled with the team of his last per-team row (Basketball-Reference lists them
-    in the order played), so his team record and headshot key are his current club."""
+    in the order played), so his team record and headshot key are his current club.
+    Rows without a player_id (the League Average row) are skipped; with `dropped`, they're appended to it."""
     by_player: dict[str, list[dict]] = {}
     for r in rows:
         if r.get("player_id"):
             by_player.setdefault(r["player_id"], []).append(r)
+        elif dropped is not None:
+            dropped.append(r)
     out = []
     for pid, rs in by_player.items():
         total = [r for r in rs if _is_multi(r.get("team_name_abbr", ""))]
@@ -89,11 +92,13 @@ def team_standings(end_year: int, cache: bool = True) -> pd.DataFrame:
     return st[["team_bbref", "W", "L", "team_gp", "team_win_pct", "srs", "conference", "conf_rank"]]
 
 
-def season_players(end_year: int, cache: bool = True) -> pd.DataFrame:
+def season_players(end_year: int, cache: bool = True, dropped: list | None = None) -> pd.DataFrame:
     """Every player in a season: per-game + advanced + his (last) team's record.
     Columns: player_id, player_name, age, pos, team_bbref, team, n_teams, PER_GAME/ADVANCED
-    renames, W, L, team_gp, team_win_pct, srs, conference, conf_rank, season_end_year."""
-    pg_rows = collapse_multi_team(parse_table(fetch_html(f"/leagues/NBA_{end_year}_per_game.html", cache=cache), "per_game_stats"))
+    renames, W, L, team_gp, team_win_pct, srs, conference, conf_rank, season_end_year.
+    `dropped` (live scoring's exclusion log) collects per-game rows that had no player_id."""
+    pg_rows = collapse_multi_team(parse_table(fetch_html(f"/leagues/NBA_{end_year}_per_game.html", cache=cache), "per_game_stats"),
+                                  dropped)
     adv_rows = collapse_multi_team(parse_table(fetch_html(f"/leagues/NBA_{end_year}_advanced.html", cache=cache), "advanced"))
     if not pg_rows:
         raise SystemExit(f"ERROR: no per-game table for {end_year}")

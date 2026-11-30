@@ -60,3 +60,6 @@ outputs/web/
 # Weekly reel: the MP4 goes to the reel-latest release, not git; scene frames are a local check
 predictions/*/reel/*.mp4
 predictions/*/reel/frames*/
+
+# Board checks: independent-source responses (src/checks/)
+data/raw/checks_cache/

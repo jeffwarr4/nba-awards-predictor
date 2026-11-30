@@ -29,6 +29,7 @@ Run:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import sys
@@ -43,11 +44,13 @@ from config import (
     ELIGIBLE_GAMES, LEGACY_OUT_DIR, MIN_MINUTES, MIN_TEAM_GAME_SHARE,
     MODEL_PATH, PREDICTIONS, SEASON_END_YEAR, SEASON_GAMES, TOP_N,
 )
+from config import CHECKS_DIRNAME, EXCLUDE_PLAYERS
+from src.checks.exclusions import ExclusionLog
 from src.data.bbref import fetch_html, parse_table
 from src.data.normalize_voting_seed import normalize_name_to_key
 from src.model.mvp_models import minmax
 from src.nba_common import season_players
-from src.publish.board import publish_board, season_week
+from src.publish.board import BOARD_COLS, headshot_key, publish_board, publish_checked, season_week
 
 MONTHS = ["october", "november", "december", "january", "february", "march", "april"]
 
@@ -102,10 +105,31 @@ def eligible(df: pd.DataFrame) -> pd.Series:
     return (share >= MIN_TEAM_GAME_SHARE) & (df["mp"] >= MIN_MINUTES) & can_reach
 
 
-def score(players: pd.DataFrame) -> pd.DataFrame:
-    """Eligible players, ranked: ridge_pred_vote_share (pace-projected games), mvp_score, mvp_rank."""
+def filter_eligible(players: pd.DataFrame, log: ExclusionLog) -> pd.DataFrame:
+    """eligible(), one rule at a time, so every dropped player is logged with the rule that dropped him
+    (src/checks/exclusions.py). Rules that aren't in config (a join miss, missing stats) are unconfigured."""
+    df = players.assign(player_key=[headshot_key(n, t) for n, t in zip(players["player_name"], players["team"].fillna(""))])
+    df = log.drop(df, ~df["player_id"].isin(list(EXCLUDE_PLAYERS)), "manual", "EXCLUDE_PLAYERS")
+    df = log.drop(df, df["team_gp"].notna(), "team_record_join_miss",
+                  "no standings row for his team (team_bbref join)", None, configured=False)
+    df = log.drop(df, df["team_gp"].gt(0), "zero_team_games", "team_gp is 0", None, configured=False)
+    df = log.drop(df, df["g"].notna() & df["mp"].notna(), "missing_stats", "games or minutes blank", None,
+                  configured=False)
+    df = log.drop(df, df["g"] / df["team_gp"] >= MIN_TEAM_GAME_SHARE, "min_team_game_share", "MIN_TEAM_GAME_SHARE",
+                  MIN_TEAM_GAME_SHARE)
+    df = log.drop(df, df["mp"] >= MIN_MINUTES, "min_minutes", "MIN_MINUTES", MIN_MINUTES)
+    df = log.drop(df, df["g"] + (SEASON_GAMES - df["team_gp"]) >= ELIGIBLE_GAMES, "cannot_reach_games",
+                  "ELIGIBLE_GAMES (can still reach)", ELIGIBLE_GAMES)
+    # Same players as eligible(): the log must explain every drop, not change who's eligible
+    assert set(df.index) == set(players.index[eligible(players)]), "filter_eligible disagrees with eligible()"
+    return df
+
+
+def score(players: pd.DataFrame, log: ExclusionLog | None = None) -> pd.DataFrame:
+    """Eligible players, ranked: ridge_pred_vote_share (pace-projected games), mvp_score, mvp_rank.
+    Every player dropped is recorded in `log`."""
     payload = json.loads(MODEL_PATH.read_text(encoding="utf-8"))
-    df = players[eligible(players)].copy()
+    df = filter_eligible(players, log if log is not None else ExclusionLog()).copy()
     if df.empty:
         return df
     live = pd.DataFrame({
@@ -170,25 +194,109 @@ def _skip(reason: str) -> None:
     raise SystemExit(0)
 
 
-def run(season: int = SEASON_END_YEAR, outdir: Path | None = None, publish: bool = True, force: bool = False) -> None:
+def feed_fingerprint(players: pd.DataFrame) -> dict:
+    """What the freshness check compares between runs: rows, player-games, a hash of the scored inputs."""
+    cols = ["player_id", "g", "mp", "pts", "trb", "ast", "stl", "blk", "fg_pct", "fg3_pct", "ft_pct", "W", "L"]
+    t = players[cols].sort_values("player_id").round(4)
+    return {"rows": int(len(players)), "player_games": int(pd.to_numeric(players["g"], errors="coerce").sum()),
+            "stats_sha256": hashlib.sha256(t.to_csv(index=False).encode()).hexdigest()}
+
+
+def write_check_inputs(outdir: Path, scored: pd.DataFrame, log: ExclusionLog, info: dict, season: int,
+                       week: int, through: date, updated_utc: str) -> None:
+    """checks/: pool_latest.csv (every eligible player, ranked), exclusions_latest.csv, inputs_latest.json.
+    inputs_latest.json keeps the previous run's fingerprint (`previous_run`) for the unchanged-data check."""
+    cdir = outdir / CHECKS_DIRNAME
+    cdir.mkdir(parents=True, exist_ok=True)
+    pool = scored.rename(columns={"mvp_rank": "rank", "pos": "position", "g": "games", "team_gp": "team_games",
+                                  "mvp_score": "model_score"})
+    pool[["rank", "player_id", "player_key", "player_name", "team", "position", "games", "team_games",
+          "model_score"]].to_csv(cdir / "pool_latest.csv", index=False)
+    excl = log.frame()
+    excl.to_csv(cdir / "exclusions_latest.csv", index=False)
+    path = cdir / "inputs_latest.json"
+    previous = None
+    if path.exists():
+        old = json.loads(path.read_text(encoding="utf-8"))
+        previous = {k: old.get(k) for k in ("week", "stats_through", "stats_sha256", "rows", "updated_utc")}
+    data = {"season": season, "week": week, "stats_through": through.isoformat(), "updated_utc": updated_utc,
+            **info, "previous_run": previous}
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    counts = excl.groupby("reason").size().sort_values(ascending=False) if len(excl) else pd.Series(dtype=int)
+    print(f"Exclusions -> {cdir / 'exclusions_latest.csv'}: "
+          + (", ".join(f"{r} {n}" for r, n in counts.items()) or "none"))
+
+
+def run(season: int = SEASON_END_YEAR, outdir: Path | None = None, publish: bool = True, force: bool = False,
+        checks: bool = True) -> None:
+    """Score and write the board. With publish, run the board checks (unless checks=False), then publish."""
     first, through = season_dates(season)
     if first is None or through is None:
         _skip(f"no completed {season - 1}-{str(season)[-2:]} games yet")
-    latest = Path(outdir or PREDICTIONS / str(season)) / "board_mvp_latest.csv"
+    out = Path(outdir or PREDICTIONS / str(season))
+    latest = out / "board_mvp_latest.csv"
     if not force and latest.exists():
         prev = pd.read_csv(latest)
         if len(prev) and int(prev["season"].iloc[0]) == season and str(prev["stats_through"].iloc[0]) == through.isoformat():
+            # A skip is only legitimate if the independent scoreboard agrees no games finished since then:
+            # a stale schedule page would otherwise skip the board quietly.
+            if checks:
+                from src.checks import run_checks
+                report = run_checks.skip_check(season, through, out)
+                if report["status"] == "FAIL":
+                    run_checks.emit(report, run_checks.to_markdown(report))
             _skip(f"no new games since the last board (stats through {through})")
 
-    players = season_players(season, cache=False)
+    dropped: list = []
+    players = season_players(season, cache=False, dropped=dropped)
     if players["team_gp"].isna().all():
         raise SystemExit("ERROR: no team records parsed from the standings page")
-    scored = score(players)
-    print(f"{len(players)} players, {len(scored)} eligible; week {season_week(first, through)}, stats through {through}")
+    log = ExclusionLog()
+    if dropped:
+        rows = pd.DataFrame({"player_name": [r.get("name_display") for r in dropped],
+                             "team": [r.get("team_name_abbr") for r in dropped]})
+        avg = rows["player_name"].eq("League Average")
+        log.drop(rows, ~avg, "league_average_row", "per-game table summary row (no player)", None, configured=True)
+        log.drop(rows, avg, "missing_player_id", "per-game row with no player_id", None, configured=False)
+    scored = score(players, log)
+    week = season_week(first, through)
+    print(f"{len(players)} players, {len(scored)} eligible; week {week}, stats through {through}")
 
-    board = publish_board(scored, season, first, through, outdir=outdir, publish=publish)
+    board = publish_board(scored, season, first, through, outdir=outdir, publish=False)
+    write_check_inputs(out, scored, log, feed_fingerprint(players), season, week, through,
+                       str(board["updated_utc"].iloc[0]))
+    if publish:
+        if checks:
+            run_board_checks(out)
+        else:
+            print("  [WARN] --skip-checks: board checks skipped (local runs only).")
+        board = publish_checked(board, season, outdir)
     if outdir is None:
-        write_legacy(scored, board, season, season_week(first, through))
+        write_legacy(scored, board, season, week)
+
+
+def run_board_checks(outdir: Path) -> None:
+    """Local one-process run: the same checks the workflow runs as its own step. FAIL stops before publishing."""
+    from src.checks import run_checks
+    report = run_checks.run(outdir)
+    print()
+    print((outdir / CHECKS_DIRNAME / "checks_latest.md").read_text(encoding="utf-8"))
+    if report["status"] == "FAIL":
+        raise SystemExit("Board checks FAILED: not publishing. Fix the cause, or --skip-checks for a local run.")
+
+
+def publish_only(season: int = SEASON_END_YEAR, outdir: Path | None = None, checks: bool = True) -> None:
+    """The workflow's publish step: publish the board `--no-publish` wrote, once its checks passed."""
+    out = Path(outdir or PREDICTIONS / str(season))
+    if checks:
+        from src.checks.run_checks import gate
+        g = gate(out)
+        if g.status == "FAIL":
+            raise SystemExit("ERROR: not publishing. " + " ".join(m["text"] for m in g.messages))
+    board = pd.read_csv(out / "board_mvp_latest.csv")[BOARD_COLS]
+    board[["chips", "why_blurb"]] = board[["chips", "why_blurb"]].fillna("")
+    print(f"Publishing {season} week {int(board['week'].iloc[0])} ({len(board)} deep) from {out}")
+    publish_checked(board, season, outdir)
 
 
 def main() -> None:
@@ -198,8 +306,15 @@ def main() -> None:
     parser.add_argument("--outdir", type=Path, default=None)
     parser.add_argument("--no-publish", action="store_true", help="skip candidates, chips, graphics and caption")
     parser.add_argument("--force", action="store_true", help="rebuild even if no games were played since the last board")
+    parser.add_argument("--publish-only", action="store_true",
+                        help="publish the board already written (by --no-publish), once its checks passed")
+    parser.add_argument("--skip-checks", action="store_true",
+                        help="LOCAL RUNS ONLY: skip the board checks and the publish gate")
     args = parser.parse_args()
-    run(SEASON_END_YEAR, args.outdir, publish=not args.no_publish, force=args.force)
+    if args.publish_only:
+        publish_only(SEASON_END_YEAR, args.outdir, checks=not args.skip_checks)
+    else:
+        run(SEASON_END_YEAR, args.outdir, publish=not args.no_publish, force=args.force, checks=not args.skip_checks)
 
 
 if __name__ == "__main__":
