@@ -234,13 +234,15 @@ noticed. Three checks run between scoring and publishing; a FAIL blocks publishi
   `inputs_latest.json` with `previous_run`). `--publish-only` refuses unless the checks passed for this exact board
   (week + updated_utc). There's no week replay (Basketball-Reference is season-to-date), so `tests/replay_pca.py`
   moves stats_through back a week to simulate stale data. The weekly summary reaches Jeff in the social-draft
-  email; on a FAIL the workflow emails it (`src/checks/notify.py`, Resend).
+  email. On a FAIL there's no draft, so stinger-website's social-drafts job finds the failed run by its "Board
+  check failed" annotations (`run_checks.emit` prints them as `::error` lines; keep that title) and emails it. This
+  repo has no Resend secrets.
 
 ## Automation
 
 `.github/workflows/nba_mvp_weekly_pages.yml`: started Saturdays 15:17 UTC by the stinger-scheduler Cloudflare Worker (`stinger-website/scheduler`); October–April; its own cron (Saturdays 17:17 UTC) is a late backup. Plus manual dispatch (`force` input). Checks out stinger-assets as a sibling, scores with `predict_current --no-publish`, fails on an empty board,
-runs the board checks (a FAIL, or a failed no-new-games skip, stops every later step and runs `src.checks.notify`,
-which needs the `RESEND_API_KEY` + `SOCIAL_EMAIL_TO` secrets), publishes with `--publish-only` and the
+runs the board checks (a FAIL, or a failed no-new-games skip, stops every later step and uploads `checks/` as an
+artifact; stinger-website emails the failure), publishes with `--publish-only` and the
 `ANTHROPIC_API_KEY` secret, builds the Canva flats, copies the legacy feed to `docs/nba/mvp/`,
 uploads artifacts, commits `predictions/` and `docs/nba/mvp/*.csv` (plus `git add -f` of `.prev_board_mvp.csv`) with
 `[skip ci]`, and deploys Pages. Skipped runs (no new games) do none of that. The model is not retrained in CI.

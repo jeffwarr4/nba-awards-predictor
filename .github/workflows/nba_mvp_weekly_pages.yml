@@ -16,7 +16,7 @@
 #   3. Fails loudly if the top-10 board is empty
 #   3b. Board checks (src/checks/): freshness, exclusion log, independent coverage (ESPN). Scoring
 #      (--no-publish), checks, then publishing (--publish-only) are separate steps; a FAIL stops
-#      everything after it (publish, reel, legacy feed, commit, Pages) and emails the summary.
+#      everything after it (publish, reel, legacy feed, commit, Pages); stinger-website emails it.
 #      The no-new-games skip is checked against ESPN's scoreboard too. WARNs never block.
 #   4. Renders the weekly reel (MP4 + narration script) and uploads the MP4 to the
 #      "reel-latest" release; both steps are continue-on-error
@@ -29,7 +29,6 @@
 #
 # Secrets (repo Settings → Secrets → Actions):
 #   ANTHROPIC_API_KEY — chips, Whys, caption and reel script; without it those steps are skipped
-#   RESEND_API_KEY, SOCIAL_EMAIL_TO — the failed-checks email (same values as stinger-website's); skipped without
 # ---------------------------------------------------------------
 
 name: NBA MVP Weekly Refresh
@@ -280,17 +279,9 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v5
 
-      # A FAIL means no commit, so no social draft and no weekly email: send the checks summary directly (Resend,
-      # the social drafts' channel; skipped without the secrets) and keep checks/ as a run artifact. Covers both a
-      # failed checks step and a failed no-new-games skip (the scoring step's checks_failed output).
-      - name: Email the failed checks
-        if: failure() && (steps.checks.outcome == 'failure' || steps.predict.outputs.checks_failed == 'true')
-        run: python -m src.checks.notify
-        env:
-          PYTHONIOENCODING: utf-8
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
-          SOCIAL_EMAIL_TO: ${{ secrets.SOCIAL_EMAIL_TO }}
-
+      # A FAIL means no commit, so no social draft. stinger-website's social-drafts job finds this failed run (the
+      # "Board check failed" annotations, printed by the checks step or by a failed no-new-games skip) and emails
+      # it, so this repo needs no Resend secrets. Keep checks/ as a run artifact for the details.
       - name: Upload the failed checks
         if: failure() && (steps.checks.outcome == 'failure' || steps.predict.outputs.checks_failed == 'true')
         uses: actions/upload-artifact@v7
