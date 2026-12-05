@@ -1,0 +1,239 @@
+{
+  "status": "WARN",
+  "sport": "NBA",
+  "season": 2027,
+  "week": 7,
+  "stats_through": "2026-12-04",
+  "as_of": "2026-12-05",
+  "checked_utc": "2026-12-05 15:19",
+  "board": {
+    "week": 7,
+    "updated_utc": "2026-12-05 15:19"
+  },
+  "thresholds": {
+    "FRESHNESS_MAX_LAG_DAYS": 1,
+    "COVERAGE_TOP_N": 5,
+    "COVERAGE_WARN_RANK": {
+      "ppg": 15,
+      "eff": 15
+    }
+  },
+  "checks": [
+    {
+      "name": "freshness",
+      "status": "PASS",
+      "summary": "Stats through 2026-12-04; ESPN's last completed games 2026-12-04 (lag 1 d)",
+      "messages": [
+        {
+          "level": "PASS",
+          "text": "Stats through 2026-12-04; ESPN's last completed games 2026-12-04."
+        }
+      ],
+      "details": {
+        "as_of": "2026-12-05",
+        "lag_days": 1,
+        "stats_through": "2026-12-04",
+        "independent_last_game": "2026-12-04"
+      }
+    },
+    {
+      "name": "exclusions",
+      "status": "PASS",
+      "summary": "226 excluded (min_team_game_share 176, min_minutes 49, league_average_row 1); 0 unconfigured",
+      "messages": [],
+      "details": {
+        "counts": {
+          "min_team_game_share": 176,
+          "min_minutes": 49,
+          "league_average_row": 1
+        },
+        "unconfigured": []
+      }
+    },
+    {
+      "name": "coverage",
+      "status": "WARN",
+      "summary": "10 leaders: 8 OK, 2 WARN",
+      "messages": [
+        {
+          "level": "WARN",
+          "text": "Points per game No. 2 Shai Gilgeous-Alexander (OKC, 32.0): rank 16 (below 15)."
+        },
+        {
+          "level": "WARN",
+          "text": "Points per game No. 5 Scottie Barnes (TOR, 27.5): rank 30 (below 15)."
+        }
+      ],
+      "details": {
+        "leaders": [
+          {
+            "stat": "Points per game",
+            "pos": 1,
+            "leader": "Luka Doncic",
+            "team": "LAL",
+            "value": 36.3,
+            "status": "OK",
+            "note": "rank 2",
+            "match": "name+team",
+            "model_name": "Luka Don\u010di\u0107"
+          },
+          {
+            "stat": "Points per game",
+            "pos": 2,
+            "leader": "Shai Gilgeous-Alexander",
+            "team": "OKC",
+            "value": 32.0,
+            "status": "WARN",
+            "note": "rank 16 (below 15)",
+            "match": "name+team",
+            "model_name": "Shai Gilgeous-Alexander"
+          },
+          {
+            "stat": "Points per game",
+            "pos": 3,
+            "leader": "Victor Wembanyama",
+            "team": "SA",
+            "value": 31.4,
+            "status": "OK",
+            "note": "rank 1",
+            "match": "name+team",
+            "model_name": "Victor Wembanyama"
+          },
+          {
+            "stat": "Points per game",
+            "pos": 4,
+            "leader": "Giannis Antetokounmpo",
+            "team": "MIA",
+            "value": 28.5,
+            "status": "OK",
+            "note": "rank 3",
+            "match": "name+team",
+            "model_name": "Giannis Antetokounmpo"
+          },
+          {
+            "stat": "Points per game",
+            "pos": 5,
+            "leader": "Scottie Barnes",
+            "team": "TOR",
+            "value": 27.5,
+            "status": "WARN",
+            "note": "rank 30 (below 15)",
+            "match": "name+team",
+            "model_name": "Scottie Barnes"
+          },
+          {
+            "stat": "Efficiency per game",
+            "pos": 1,
+            "leader": "Victor Wembanyama",
+            "team": "SA",
+            "value": 38.3,
+            "status": "OK",
+            "note": "rank 1",
+            "match": "name+team",
+            "model_name": "Victor Wembanyama"
+          },
+          {
+            "stat": "Efficiency per game",
+            "pos": 2,
+            "leader": "Giannis Antetokounmpo",
+            "team": "MIA",
+            "value": 34.8,
+            "status": "OK",
+            "note": "rank 3",
+            "match": "name+team",
+            "model_name": "Giannis Antetokounmpo"
+          },
+          {
+            "stat": "Efficiency per game",
+            "pos": 3,
+            "leader": "Nikola Jokic",
+            "team": "DEN",
+            "value": 34.4,
+            "status": "OK",
+            "note": "rank 4",
+            "match": "name+team",
+            "model_name": "Nikola Joki\u0107"
+          },
+          {
+            "stat": "Efficiency per game",
+            "pos": 4,
+            "leader": "Luka Doncic",
+            "team": "LAL",
+            "value": 33.3,
+            "status": "OK",
+            "note": "rank 2",
+            "match": "name+team",
+            "model_name": "Luka Don\u010di\u0107"
+          },
+          {
+            "stat": "Efficiency per game",
+            "pos": 5,
+            "leader": "Karl-Anthony Towns",
+            "team": "NY",
+            "value": 29.9,
+            "status": "OK",
+            "note": "rank 11",
+            "match": "name+team",
+            "model_name": "Karl-Anthony Towns"
+          }
+        ],
+        "leader_games": [
+          [
+            "Luka Doncic",
+            20,
+            20
+          ],
+          [
+            "Shai Gilgeous-Alexander",
+            21,
+            21
+          ],
+          [
+            "Victor Wembanyama",
+            22,
+            22
+          ],
+          [
+            "Giannis Antetokounmpo",
+            20,
+            20
+          ],
+          [
+            "Scottie Barnes",
+            15,
+            15
+          ],
+          [
+            "Victor Wembanyama",
+            22,
+            22
+          ],
+          [
+            "Giannis Antetokounmpo",
+            20,
+            20
+          ],
+          [
+            "Nikola Jokic",
+            20,
+            20
+          ],
+          [
+            "Luka Doncic",
+            20,
+            20
+          ],
+          [
+            "Karl-Anthony Towns",
+            20,
+            20
+          ]
+        ],
+        "counts": {
+          "OK": 8,
+          "WARN": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,minutes,pts,reb,ast,stl,blk,fg_pct,fg3_pct,ft_pct,team_record,team_win_pct,conf_rank,conference,season,week,stats_through,updated_utc,chips,why_blurb
+victor_wembanyama_sas,1,0.0,–,Victor Wembanyama,SAS,C,1.0,22,24,31.2,31.4,12.2,3.1,1.5,3.7,0.541,0.331,0.779,19-5,0.792,1,West,2027,7,2026-12-04,2026-12-05 15:19,Scoring machine | Rim protector | Winning team,"Averages 31.4 PPG on .541 shooting, adds 12.2 RPG and 3.7 BPG, and his team is 19-5."
+luka_doncic_lal,2,0.0,–,Luka Dončić,LAL,PG,0.945398,20,22,36.5,36.3,6.6,7.9,2.0,0.6,0.458,0.354,0.865,17-5,0.773,2,West,2027,7,2026-12-04,2026-12-05 15:19,Scoring machine | Playmaking engine | Winning team,Averaging 36.3 PPG and 7.9 APG on a 17-5 team (.773 win pct) drives the #2 model rank.
+giannis_antetokounmpo_mia,3,0.0,–,Giannis Antetokounmpo,MIA,PF,0.876674,20,21,32.4,28.5,12.9,5.1,0.9,1.2,0.604,0.268,0.634,14-7,0.667,2,East,2027,7,2026-12-04,2026-12-05 15:19,Scoring machine | Glass cleaner | Versatile playmaker,"Averages 28.5 PPG, 12.9 RPG and 5.1 APG on a .604 FG% while the Heat go 14-7."
+nikola_jokic_den,4,0.0,–,Nikola Jokić,DEN,C,0.802587,20,20,37.0,24.1,11.2,8.9,1.6,0.9,0.53,0.329,0.885,11-9,0.55,7,West,2027,7,2026-12-04,2026-12-05 15:19,,
+alperen_sengun_hou,5,0.0,–,Alperen Şengün,HOU,C,0.787938,20,22,33.2,22.1,8.9,7.2,0.9,0.9,0.556,0.455,0.717,17-5,0.773,2,West,2027,7,2026-12-04,2026-12-05 15:19,,
+jayson_tatum_bos,6,3.0,↑3,Jayson Tatum,BOS,SF,0.716543,20,22,34.7,26.0,7.2,6.9,1.0,0.6,0.42,0.311,0.838,14-8,0.636,4,East,2027,7,2026-12-04,2026-12-05 15:19,,
+cade_cunningham_det,7,0.0,–,Cade Cunningham,DET,PG,0.712762,15,21,34.8,24.2,5.1,8.3,1.3,0.9,0.467,0.315,0.83,14-7,0.667,2,East,2027,7,2026-12-04,2026-12-05 15:19,,
+cooper_flagg_dal,8,2.0,↑2,Cooper Flagg,DAL,SF,0.708082,21,22,34.3,25.2,6.5,6.9,2.1,1.0,0.474,0.314,0.867,12-10,0.545,8,West,2027,7,2026-12-04,2026-12-05 15:19,,
+tyrese_maxey_phi,9,-1.0,↓1,Tyrese Maxey,PHI,PG,0.706413,23,24,35.4,24.7,3.4,5.7,1.3,0.4,0.464,0.331,0.899,18-6,0.75,1,East,2027,7,2026-12-04,2026-12-05 15:19,,
+deni_avdija_por,10,2.0,↑2,Deni Avdija,POR,SF,0.698692,20,22,32.2,23.9,7.1,6.1,1.0,0.5,0.502,0.382,0.725,15-7,0.682,5,West,2027,7,2026-12-04,2026-12-05 15:19,,
+karl_anthony_towns_nyk,11,-5.0,↓5,Karl-Anthony Towns,NYK,C,0.694537,20,22,32.7,21.5,13.3,4.3,0.9,0.9,0.54,0.388,0.745,12-10,0.545,6,East,2027,7,2026-12-04,2026-12-05 15:19,,Team 12-10 vs. Şengün's 17-5 team despite 21.5 PPG and 13.3 RPG
+kevin_durant_hou,12,9.0,↑9,Kevin Durant,HOU,SF,0.677576,22,22,33.2,21.0,5.4,3.8,0.5,0.8,0.523,0.425,0.877,17-5,0.773,2,West,2027,7,2026-12-04,2026-12-05 15:19,,Trails Avdija's 23.9 PPG and 6.1 APG despite a 17-5 team record
+jalen_johnson_atl,13,2.0,↑2,Jalen Johnson,ATL,PF,0.670633,19,22,34.1,20.8,9.4,6.5,0.8,0.5,0.482,0.237,0.785,14-8,0.636,4,East,2027,7,2026-12-04,2026-12-05 15:19,,Missed 3 of 22 team games; 3P% of .237 trails Avdija's .382
+franz_wagner_orl,14,12.0,↑12,Franz Wagner,ORL,SF,0.669945,20,20,36.3,24.6,7.1,7.9,1.1,0.4,0.466,0.247,0.844,10-10,0.5,7,East,2027,7,2026-12-04,2026-12-05 15:19,,Team 10-10 vs Avdija's 15-7; 3P% .247 trails Avdija's .382
+joel_embiid_phi,15,1.0,↑1,Joel Embiid,PHI,C,0.669403,17,24,32.2,19.9,9.1,4.6,1.0,1.1,0.398,0.176,0.871,18-6,0.75,1,East,2027,7,2026-12-04,2026-12-05 15:19,,Only 17 of 24 games played; FG% .398 trails Şengün's .556
+shai_gilgeous_alexander_okc,16,-2.0,↓2,Shai Gilgeous-Alexander,OKC,PG,0.668133,21,22,34.1,32.0,4.1,5.0,0.9,0.9,0.474,0.37,0.832,11-11,0.5,10,West,2027,7,2026-12-04,2026-12-05 15:19,,
+stephon_castle_sas,17,2.0,↑2,Stephon Castle,SAS,SG,0.664758,23,24,31.0,17.5,5.6,6.5,1.0,0.4,0.442,0.403,0.794,19-5,0.792,1,West,2027,7,2026-12-04,2026-12-05 15:19,,
+lebron_james_phi,18,-1.0,↓1,LeBron James,PHI,PF,0.664713,18,24,32.8,18.1,6.8,6.7,1.1,0.6,0.515,0.384,0.754,18-6,0.75,1,East,2027,7,2026-12-04,2026-12-05 15:19,,
+bam_adebayo_mia,19,10.0,↑10,Bam Adebayo,MIA,C,0.659828,21,21,33.5,19.0,8.6,3.8,1.8,0.7,0.517,0.269,0.718,14-7,0.667,2,East,2027,7,2026-12-04,2026-12-05 15:19,,
+walker_kessler_lal,20,-7.0,↓7,Walker Kessler,LAL,C,0.659119,21,22,31.6,13.3,11.1,1.7,1.0,2.0,0.654,0.5,0.592,17-5,0.773,2,West,2027,7,2026-12-04,2026-12-05 15:19,,
+jamal_murray_den,21,-10.0,↓10,Jamal Murray,DEN,PG,0.658347,19,20,36.6,26.6,4.6,5.2,1.3,0.9,0.506,0.463,0.893,11-9,0.55,7,West,2027,7,2026-12-04,2026-12-05 15:19,,
+dylan_harper_sas,22,6.0,↑6,Dylan Harper,SAS,SG,0.647371,19,24,31.2,19.6,5.1,4.5,0.8,0.1,0.53,0.319,0.859,19-5,0.792,1,West,2027,7,2026-12-04,2026-12-05 15:19,,
+jaden_mcdaniels_min,23,-1.0,↓1,Jaden McDaniels,MIN,PF,0.645298,23,23,33.6,17.9,6.6,3.7,1.3,0.9,0.535,0.38,0.854,17-6,0.739,4,West,2027,7,2026-12-04,2026-12-05 15:19,,
+austin_reaves_lal,24,-4.0,↓4,Austin Reaves,LAL,SG,0.634731,16,22,35.9,23.8,3.8,4.4,0.9,0.3,0.482,0.4,0.905,17-5,0.773,2,West,2027,7,2026-12-04,2026-12-05 15:19,,
+amen_thompson_hou,25,,NEW,Amen Thompson,HOU,SF,0.625004,21,22,32.8,17.0,6.7,3.2,1.0,0.7,0.581,0.429,0.698,17-5,0.773,2,West,2027,7,2026-12-04,2026-12-05 15:19,,
+davion_mitchell_mia,26,,NEW,Davion Mitchell,MIA,PG,0.614669,21,21,35.9,16.7,2.4,8.9,1.3,0.6,0.522,0.45,0.717,14-7,0.667,2,East,2027,7,2026-12-04,2026-12-05 15:19,,
+ausar_thompson_det,27,,NEW,Ausar Thompson,DET,SF,0.605568,20,21,29.7,10.8,8.0,5.5,1.6,1.1,0.545,0.0,0.739,14-7,0.667,2,East,2027,7,2026-12-04,2026-12-05 15:19,,
+jaylen_brown_phi,28,-3.0,↓3,Jaylen Brown,PHI,SF,0.605348,16,24,33.2,21.4,6.0,3.4,1.3,0.4,0.49,0.378,0.714,18-6,0.75,1,East,2027,7,2026-12-04,2026-12-05 15:19,,
+ayo_dosunmu_min,29,,NEW,Ayo Dosunmu,MIN,SG,0.601676,23,23,32.3,18.3,4.2,3.6,1.4,0.3,0.511,0.436,0.854,17-6,0.739,4,West,2027,7,2026-12-04,2026-12-05 15:19,,
+scottie_barnes_tor,30,,NEW,Scottie Barnes,TOR,PF,0.601194,15,21,34.9,27.5,6.6,5.2,1.7,1.2,0.506,0.309,0.739,8-13,0.381,9,East,2027,7,2026-12-04,2026-12-05 15:19,,
