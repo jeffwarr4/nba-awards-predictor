@@ -1,0 +1,11 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,minutes,pts,reb,ast,stl,blk,fg_pct,fg3_pct,ft_pct,team_record,team_win_pct,conf_rank,conference,season,week,stats_through,updated_utc,chips,why_blurb
+victor_wembanyama_sas,1,0,–,Victor Wembanyama,SAS,C,1.0,23,25,31.3,31.6,12.3,3.0,1.4,3.7,0.537,0.338,0.781,20-5,0.8,1,West,2027,8,2026-12-10,2026-12-12 15:19,,
+luka_doncic_lal,2,0,–,Luka Dončić,LAL,PG,0.918592,21,24,36.5,35.9,6.8,7.9,1.9,0.6,0.454,0.352,0.862,18-6,0.75,3,West,2027,8,2026-12-10,2026-12-12 15:19,,
+giannis_antetokounmpo_mia,3,0,–,Giannis Antetokounmpo,MIA,PF,0.848392,21,23,32.2,28.1,12.4,5.1,1.0,1.2,0.605,0.256,0.634,15-8,0.652,3,East,2027,8,2026-12-10,2026-12-12 15:19,,
+alperen_sengun_hou,4,1,↑1,Alperen Şengün,HOU,C,0.803162,22,24,33.4,22.6,9.1,7.4,0.8,0.8,0.561,0.412,0.725,19-5,0.792,2,West,2027,8,2026-12-10,2026-12-12 15:19,,
+nikola_jokic_den,5,-1,↓1,Nikola Jokić,DEN,C,0.778163,22,22,36.6,24.0,10.9,8.9,1.5,0.9,0.527,0.323,0.894,12-10,0.545,9,West,2027,8,2026-12-10,2026-12-12 15:19,,
+jayson_tatum_bos,6,0,–,Jayson Tatum,BOS,SF,0.744412,22,24,34.8,26.3,7.2,6.7,1.0,0.7,0.43,0.343,0.836,16-8,0.667,2,East,2027,8,2026-12-10,2026-12-12 15:19,,
+cooper_flagg_dal,7,1,↑1,Cooper Flagg,DAL,SF,0.716716,22,23,34.5,25.2,6.5,7.0,2.1,0.9,0.476,0.306,0.869,13-10,0.565,7,West,2027,8,2026-12-10,2026-12-12 15:19,,
+karl_anthony_towns_nyk,8,3,↑3,Karl-Anthony Towns,NYK,C,0.69933,22,24,32.9,22.0,13.1,4.3,1.0,0.9,0.54,0.393,0.765,13-11,0.542,6,East,2027,8,2026-12-10,2026-12-12 15:19,,
+tyrese_maxey_phi,9,0,–,Tyrese Maxey,PHI,PG,0.694189,24,25,35.3,24.5,3.5,5.6,1.2,0.5,0.462,0.323,0.898,18-7,0.72,1,East,2027,8,2026-12-10,2026-12-12 15:19,,
+cade_cunningham_det,10,-3,↓3,Cade Cunningham,DET,PG,0.69063,15,23,34.8,24.2,5.1,8.3,1.3,0.9,0.467,0.315,0.83,15-8,0.652,3,East,2027,8,2026-12-10,2026-12-12 15:19,,

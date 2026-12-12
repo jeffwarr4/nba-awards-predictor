@@ -1,0 +1,31 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,minutes,pts,reb,ast,stl,blk,fg_pct,fg3_pct,ft_pct,team_record,team_win_pct,conf_rank,conference,season,week,stats_through,updated_utc,chips,why_blurb
+victor_wembanyama_sas,1,0.0,–,Victor Wembanyama,SAS,C,1.0,23,25,31.3,31.6,12.3,3.0,1.4,3.7,0.537,0.338,0.781,20-5,0.8,1,West,2027,8,2026-12-10,2026-12-12 15:19,Scoring machine | Rim protector | Glass cleaner,"Averages 31.6 PPG on .537 FG shooting, plus 12.3 RPG and 3.7 BPG, for a team at .800 through 23 games."
+luka_doncic_lal,2,0.0,–,Luka Dončić,LAL,PG,0.918592,21,24,36.5,35.9,6.8,7.9,1.9,0.6,0.454,0.352,0.862,18-6,0.75,3,West,2027,8,2026-12-10,2026-12-12 15:19,Scoring machine | Triple-double threat | Winning team,Averages 35.9 PPG with 7.9 APG and 6.8 RPG while the team sits at 18-6 (.750 W%).
+giannis_antetokounmpo_mia,3,0.0,–,Giannis Antetokounmpo,MIA,PF,0.848392,21,23,32.2,28.1,12.4,5.1,1.0,1.2,0.605,0.256,0.634,15-8,0.652,3,East,2027,8,2026-12-10,2026-12-12 15:19,Scoring machine | Glass cleaner | Elite efficiency,Posts 28.1 PPG on a .605 FG% while grabbing 12.4 RPG and dealing 5.1 APG for a 15-8 team.
+alperen_sengun_hou,4,1.0,↑1,Alperen Şengün,HOU,C,0.803162,22,24,33.4,22.6,9.1,7.4,0.8,0.8,0.561,0.412,0.725,19-5,0.792,2,West,2027,8,2026-12-10,2026-12-12 15:19,,
+nikola_jokic_den,5,-1.0,↓1,Nikola Jokić,DEN,C,0.778163,22,22,36.6,24.0,10.9,8.9,1.5,0.9,0.527,0.323,0.894,12-10,0.545,9,West,2027,8,2026-12-10,2026-12-12 15:19,,
+jayson_tatum_bos,6,0.0,–,Jayson Tatum,BOS,SF,0.744412,22,24,34.8,26.3,7.2,6.7,1.0,0.7,0.43,0.343,0.836,16-8,0.667,2,East,2027,8,2026-12-10,2026-12-12 15:19,,
+cooper_flagg_dal,7,1.0,↑1,Cooper Flagg,DAL,SF,0.716716,22,23,34.5,25.2,6.5,7.0,2.1,0.9,0.476,0.306,0.869,13-10,0.565,7,West,2027,8,2026-12-10,2026-12-12 15:19,,
+karl_anthony_towns_nyk,8,3.0,↑3,Karl-Anthony Towns,NYK,C,0.69933,22,24,32.9,22.0,13.1,4.3,1.0,0.9,0.54,0.393,0.765,13-11,0.542,6,East,2027,8,2026-12-10,2026-12-12 15:19,,
+tyrese_maxey_phi,9,0.0,–,Tyrese Maxey,PHI,PG,0.694189,24,25,35.3,24.5,3.5,5.6,1.2,0.5,0.462,0.323,0.898,18-7,0.72,1,East,2027,8,2026-12-10,2026-12-12 15:19,,
+cade_cunningham_det,10,-3.0,↓3,Cade Cunningham,DET,PG,0.69063,15,23,34.8,24.2,5.1,8.3,1.3,0.9,0.467,0.315,0.83,15-8,0.652,3,East,2027,8,2026-12-10,2026-12-12 15:19,,
+kevin_durant_hou,11,1.0,↑1,Kevin Durant,HOU,SF,0.68709,24,24,33.1,21.3,5.1,3.9,0.5,0.8,0.525,0.429,0.884,19-5,0.792,2,West,2027,8,2026-12-10,2026-12-12 15:19,,"19-5 record, but 21.3 PPG trails Flagg's 25.2 and 3.9 APG his 7.0"
+franz_wagner_orl,12,2.0,↑2,Franz Wagner,ORL,SF,0.670655,22,22,36.4,25.0,7.0,7.8,1.1,0.4,0.472,0.243,0.852,11-11,0.5,7,East,2027,8,2026-12-10,2026-12-12 15:19,,Team 11-11 vs Flagg's 13-10; 3P% .243 trails Flagg's .306
+deni_avdija_por,13,-3.0,↓3,Deni Avdija,POR,SF,0.669961,22,24,32.5,24.0,7.3,6.0,1.0,0.5,0.496,0.386,0.708,15-9,0.625,6,West,2027,8,2026-12-10,2026-12-12 15:19,,"15-9 team, .625 win pct; trails Flagg in PPG, APG, SPG, BPG"
+stephon_castle_sas,14,3.0,↑3,Stephon Castle,SAS,SG,0.666982,24,25,31.0,17.6,5.5,6.4,1.0,0.4,0.438,0.4,0.81,20-5,0.8,1,West,2027,8,2026-12-10,2026-12-12 15:19,,"Team 20-5 is strong, but 17.6 PPG trails Cunningham's 24.2"
+shai_gilgeous_alexander_okc,15,1.0,↑1,Shai Gilgeous-Alexander,OKC,PG,0.65913,23,24,34.3,31.3,4.3,5.3,0.8,0.9,0.467,0.372,0.837,12-12,0.5,10,West,2027,8,2026-12-10,2026-12-12 15:19,,Team at .500 (12-12) holds him back despite 31.3 PPG on .467 FG
+joel_embiid_phi,16,-1.0,↓1,Joel Embiid,PHI,C,0.656627,18,25,31.9,19.6,9.0,4.5,1.0,1.1,0.396,0.167,0.878,18-7,0.72,1,East,2027,8,2026-12-10,2026-12-12 15:19,,
+bam_adebayo_mia,17,2.0,↑2,Bam Adebayo,MIA,C,0.650443,23,23,33.1,19.1,8.4,3.7,1.8,0.7,0.523,0.31,0.731,15-8,0.652,3,East,2027,8,2026-12-10,2026-12-12 15:19,,
+walker_kessler_lal,18,2.0,↑2,Walker Kessler,LAL,C,0.645927,23,24,31.8,13.0,11.2,2.0,1.1,2.0,0.66,0.5,0.557,18-6,0.75,3,West,2027,8,2026-12-10,2026-12-12 15:19,,
+scottie_barnes_tor,19,11.0,↑11,Scottie Barnes,TOR,PF,0.645516,17,23,35.4,29.0,6.6,5.6,1.6,1.2,0.514,0.3,0.728,10-13,0.435,8,East,2027,8,2026-12-10,2026-12-12 15:19,,
+jalen_johnson_atl,20,-7.0,↓7,Jalen Johnson,ATL,PF,0.644776,20,23,34.3,20.5,9.3,6.4,0.8,0.5,0.476,0.235,0.791,14-9,0.609,5,East,2027,8,2026-12-10,2026-12-12 15:19,,
+dylan_harper_sas,21,1.0,↑1,Dylan Harper,SAS,SG,0.643604,20,25,30.0,18.9,4.9,4.3,0.8,0.1,0.532,0.314,0.862,20-5,0.8,1,West,2027,8,2026-12-10,2026-12-12 15:19,,
+austin_reaves_lal,22,2.0,↑2,Austin Reaves,LAL,SG,0.642748,18,24,36.0,24.5,3.8,4.7,1.2,0.2,0.488,0.372,0.899,18-6,0.75,3,West,2027,8,2026-12-10,2026-12-12 15:19,,
+lebron_james_phi,23,-5.0,↓5,LeBron James,PHI,PF,0.642498,19,25,32.7,17.8,6.8,6.5,1.0,0.5,0.512,0.387,0.746,18-7,0.72,1,East,2027,8,2026-12-10,2026-12-12 15:19,,
+jamal_murray_den,24,-3.0,↓3,Jamal Murray,DEN,PG,0.628599,21,22,36.4,25.6,4.4,5.3,1.3,1.0,0.501,0.435,0.896,12-10,0.545,9,West,2027,8,2026-12-10,2026-12-12 15:19,,
+jaden_mcdaniels_min,25,-2.0,↓2,Jaden McDaniels,MIN,PF,0.624699,24,25,33.9,17.4,6.5,3.8,1.5,0.9,0.526,0.373,0.84,18-7,0.72,4,West,2027,8,2026-12-10,2026-12-12 15:19,,
+amen_thompson_hou,26,-1.0,↓1,Amen Thompson,HOU,SF,0.619069,23,24,32.5,16.5,6.7,3.1,1.0,0.6,0.574,0.391,0.698,19-5,0.792,2,West,2027,8,2026-12-10,2026-12-12 15:19,,
+ausar_thompson_det,27,0.0,–,Ausar Thompson,DET,SF,0.602504,22,23,30.0,11.2,8.3,5.8,1.5,1.1,0.55,0.0,0.717,15-8,0.652,3,East,2027,8,2026-12-10,2026-12-12 15:19,,
+anthony_davis_was,28,,NEW,Anthony Davis,WAS,PF,0.597934,21,24,34.6,25.0,10.8,2.7,1.1,1.5,0.53,0.318,0.812,9-15,0.375,11,East,2027,8,2026-12-10,2026-12-12 15:19,,
+jaylen_brown_phi,29,-1.0,↓1,Jaylen Brown,PHI,SF,0.592439,16,25,33.2,21.4,6.0,3.4,1.3,0.4,0.49,0.378,0.714,18-7,0.72,1,East,2027,8,2026-12-10,2026-12-12 15:19,,
+jalen_brunson_nyk,30,,NEW,Jalen Brunson,NYK,PG,0.59227,24,24,35.0,25.7,3.0,6.0,0.8,0.3,0.431,0.369,0.817,13-11,0.542,6,East,2027,8,2026-12-10,2026-12-12 15:19,,

@@ -1,70 +1,70 @@
 {
   "sport": "nba",
   "season": 2027,
-  "through_week": 7,
-  "stats_through": "2026-12-04",
+  "through_week": 8,
+  "stats_through": "2026-12-10",
   "story_type": "bubble_breakthrough",
-  "hook": "No. 19 → No. 10 in 2 weeks",
-  "reason": "Deni Avdija moved from No. 12 into the top 10",
+  "hook": "No. 22 → No. 8 in 5 weeks",
+  "reason": "Karl-Anthony Towns moved from No. 11 into the top 10",
   "player": {
-    "player_name": "Deni Avdija",
-    "team": "POR",
-    "position": "SF",
-    "player_key": "deni_avdija_por"
+    "player_name": "Karl-Anthony Towns",
+    "team": "NYK",
+    "position": "C",
+    "player_key": "karl_anthony_towns_nyk"
   },
-  "prev_rank": 12,
-  "cur_rank": 10,
-  "season_ranks": "Week 2: No. 18, Week 3: No. 12, Week 4: No. 12, Week 5: No. 19, Week 6: No. 12",
-  "compare_week": 5,
+  "prev_rank": 11,
+  "cur_rank": 8,
+  "season_ranks": "Week 2: No. 22, Week 3: No. 22, Week 4: No. 15, Week 5: No. 9, Week 6: No. 6, Week 7: No. 11",
+  "compare_week": 3,
   "stat_chips": [
     {
-      "label": "POR record",
-      "value": "10-5 → 15-7"
+      "label": "NYK record",
+      "value": "4-4 → 13-11"
     },
     {
-      "label": "West rank",
-      "value": "No. 6 → No. 5"
+      "label": "East rank",
+      "value": "No. 7 → No. 6"
     },
     {
-      "label": "RPG",
-      "value": "6.2 → 7.1"
+      "label": "BPG",
+      "value": "0.5 → 0.9"
     },
     {
       "label": "FG%",
-      "value": ".507 → .502"
+      "value": ".573 → .540"
     }
   ],
-  "question": "Can Deni Avdija crack the top 5?",
+  "question": "Can Karl-Anthony Towns crack the top 5?",
   "script_frame": {
-    "window": "the last two weeks (Week 5 to Week 7), his last seven games",
-    "start_rank": 19,
-    "driver": "unclear",
-    "opener": "What happened?",
+    "window": "the last five weeks (Week 3 to Week 8), his last 14 games",
+    "start_rank": 22,
+    "driver": "player",
+    "opener": "So what changed?",
     "crossed": [
-      "Ty Jerome",
+      "Scottie Barnes",
       "Joel Embiid",
-      "Cameron Boozer"
+      "Jaylen Brown"
     ],
     "milestone": "top 5",
-    "milestone_player": "Alperen Şengün"
+    "milestone_player": "Nikola Jokić"
   },
   "first_draft_problems": [],
   "rewritten": false,
   "captions": [],
-  "instagram_caption": "Can Deni Avdija crack the top 5? He climbed from No. 19 to No. 10 on our NBA MVP board in two weeks. Full board at stingercollectibles.com.",
+  "instagram_caption": "Can Karl-Anthony Towns crack the top 5? He climbed from No. 22 to No. 8 on our NBA MVP board in five weeks. Full board at stingercollectibles.com.",
   "hashtags": [
     "#StingerNBA",
-    "#DeniAvdija",
     "#NBAMVP",
-    "#MVPRace",
-    "#RipCity"
+    "#KarlAnthonyTowns",
+    "#NewYorkForever",
+    "#MVPRace"
   ],
   "script_model": "claude-opus-5-5",
-  "script_words": 50,
+  "script_words": 43,
   "warnings": [],
   "video": "reel_latest.mp4",
   "duration_s": 21,
   "release_tag": "reel-latest",
-  "release_asset": "nba_reel_2027_wk07.mp4",
-  "updated_utc": "2026-12-05 15:19"
+  "release_asset": "nba_reel_2027_wk08.mp4",
+  "updated_utc": "2026-12-12 15:19"
 }
