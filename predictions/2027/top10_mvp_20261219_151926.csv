@@ -1,0 +1,11 @@
+player_key,rank,rank_delta,movement,player_name,team,position,model_score,games,team_games,minutes,pts,reb,ast,stl,blk,fg_pct,fg3_pct,ft_pct,team_record,team_win_pct,conf_rank,conference,season,week,stats_through,updated_utc,chips,why_blurb
+victor_wembanyama_sas,1,0,–,Victor Wembanyama,SAS,C,1.0,27,29,31.6,32.0,12.6,3.1,1.4,3.7,0.533,0.345,0.788,23-6,0.793,1,West,2027,9,2026-12-18,2026-12-19 15:19,,
+luka_doncic_lal,2,0,–,Luka Dončić,LAL,PG,0.922784,23,27,36.4,36.4,6.7,7.8,1.8,0.5,0.457,0.361,0.857,21-6,0.778,2,West,2027,9,2026-12-18,2026-12-19 15:19,,
+giannis_antetokounmpo_mia,3,0,–,Giannis Antetokounmpo,MIA,PF,0.843716,25,27,32.3,27.3,13.0,5.4,1.0,1.2,0.608,0.255,0.59,18-9,0.667,3,East,2027,9,2026-12-18,2026-12-19 15:19,,
+jayson_tatum_bos,4,2,↑2,Jayson Tatum,BOS,SF,0.77566,25,28,35.0,27.4,7.1,7.0,1.0,0.6,0.434,0.358,0.84,20-8,0.714,1,East,2027,9,2026-12-18,2026-12-19 15:19,,
+alperen_sengun_hou,5,-1,↓1,Alperen Şengün,HOU,C,0.772511,25,28,33.0,22.2,8.8,7.4,0.9,0.8,0.566,0.4,0.718,21-7,0.75,3,West,2027,9,2026-12-18,2026-12-19 15:19,,
+nikola_jokic_den,6,-1,↓1,Nikola Jokić,DEN,C,0.76968,25,25,36.4,24.3,10.4,8.8,1.5,0.8,0.531,0.324,0.857,14-11,0.56,8,West,2027,9,2026-12-18,2026-12-19 15:19,,
+cooper_flagg_dal,7,0,–,Cooper Flagg,DAL,SF,0.742065,25,26,35.0,25.8,6.8,7.7,2.2,1.0,0.474,0.296,0.881,15-11,0.577,7,West,2027,9,2026-12-18,2026-12-19 15:19,,
+austin_reaves_lal,8,14,↑14,Austin Reaves,LAL,SG,0.684614,21,27,36.3,25.8,4.1,5.0,1.0,0.2,0.489,0.378,0.903,21-6,0.778,2,West,2027,9,2026-12-18,2026-12-19 15:19,,
+stephon_castle_sas,9,5,↑5,Stephon Castle,SAS,SG,0.67575,28,29,31.5,17.8,5.4,6.9,1.2,0.5,0.438,0.388,0.771,23-6,0.793,1,West,2027,9,2026-12-18,2026-12-19 15:19,,
+karl_anthony_towns_nyk,10,-2,↓2,Karl-Anthony Towns,NYK,C,0.67254,26,28,32.7,21.3,13.2,4.0,0.8,0.8,0.55,0.388,0.782,15-13,0.536,7,East,2027,9,2026-12-18,2026-12-19 15:19,,

@@ -1,70 +1,70 @@
 {
   "sport": "nba",
   "season": 2027,
-  "through_week": 8,
-  "stats_through": "2026-12-10",
-  "story_type": "bubble_breakthrough",
-  "hook": "No. 22 → No. 8 in 5 weeks",
-  "reason": "Karl-Anthony Towns moved from No. 11 into the top 10",
+  "through_week": 9,
+  "stats_through": "2026-12-18",
+  "story_type": "top5_climber",
+  "hook": "No. 9 → No. 4 in 3 weeks",
+  "reason": "Jayson Tatum climbed 2 spots into the top 5",
   "player": {
-    "player_name": "Karl-Anthony Towns",
-    "team": "NYK",
-    "position": "C",
-    "player_key": "karl_anthony_towns_nyk"
+    "player_name": "Jayson Tatum",
+    "team": "BOS",
+    "position": "SF",
+    "player_key": "jayson_tatum_bos"
   },
-  "prev_rank": 11,
-  "cur_rank": 8,
-  "season_ranks": "Week 2: No. 22, Week 3: No. 22, Week 4: No. 15, Week 5: No. 9, Week 6: No. 6, Week 7: No. 11",
-  "compare_week": 3,
+  "prev_rank": 6,
+  "cur_rank": 4,
+  "season_ranks": "Week 2: No. 5, Week 3: No. 3, Week 4: No. 3, Week 5: No. 7, Week 6: No. 9, Week 7: No. 6, Week 8: No. 6",
+  "compare_week": 6,
   "stat_chips": [
     {
-      "label": "NYK record",
-      "value": "4-4 → 13-11"
+      "label": "BOS record",
+      "value": "12-7 → 20-8"
     },
     {
       "label": "East rank",
-      "value": "No. 7 → No. 6"
+      "value": "No. 4 → No. 1"
     },
     {
-      "label": "BPG",
-      "value": "0.5 → 0.9"
+      "label": "PPG",
+      "value": "26.9 → 27.4"
     },
     {
-      "label": "FG%",
-      "value": ".573 → .540"
+      "label": "APG",
+      "value": "6.7 → 7.0"
     }
   ],
-  "question": "Can Karl-Anthony Towns crack the top 5?",
+  "question": "Can Tatum pass Giannis for the top 3?",
   "script_frame": {
-    "window": "the last five weeks (Week 3 to Week 8), his last 14 games",
-    "start_rank": 22,
-    "driver": "player",
-    "opener": "So what changed?",
+    "window": "the last three weeks (Week 6 to Week 9), his last eight games",
+    "start_rank": 9,
+    "driver": "team",
+    "opener": "Here's why.",
     "crossed": [
-      "Scottie Barnes",
-      "Joel Embiid",
-      "Jaylen Brown"
+      "Tyrese Maxey",
+      "Cade Cunningham",
+      "Karl-Anthony Towns"
     ],
-    "milestone": "top 5",
-    "milestone_player": "Nikola Jokić"
+    "milestone": "top 3",
+    "milestone_player": "Giannis Antetokounmpo"
   },
   "first_draft_problems": [],
   "rewritten": false,
   "captions": [],
-  "instagram_caption": "Can Karl-Anthony Towns crack the top 5? He climbed from No. 22 to No. 8 on our NBA MVP board in five weeks. Full board at stingercollectibles.com.",
+  "instagram_caption": "Can Tatum pass Giannis for the top 3? Jayson Tatum climbed from No. 9 to No. 4 on our MVP board in three weeks. Full board at stingercollectibles.com.",
   "hashtags": [
     "#StingerNBA",
+    "#JaysonTatum",
     "#NBAMVP",
-    "#KarlAnthonyTowns",
-    "#NewYorkForever",
-    "#MVPRace"
+    "#MVPRace",
+    "#DifferentHere"
   ],
   "script_model": "claude-opus-5-5",
-  "script_words": 43,
+  "script_words": 49,
   "warnings": [],
   "video": "reel_latest.mp4",
   "duration_s": 21,
   "release_tag": "reel-latest",
-  "release_asset": "nba_reel_2027_wk08.mp4",
-  "updated_utc": "2026-12-12 15:19"
+  "release_asset": "nba_reel_2027_wk09.mp4",
+  "updated_utc": "2026-12-19 15:20"
 }
