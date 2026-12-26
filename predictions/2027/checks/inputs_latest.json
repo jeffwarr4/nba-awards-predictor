@@ -1,16 +1,16 @@
 {
   "season": 2027,
-  "week": 9,
-  "stats_through": "2026-12-18",
-  "updated_utc": "2026-12-19 15:19",
-  "rows": 499,
-  "player_games": 9048,
-  "stats_sha256": "09f944bc8b7b2306c29f94a2437bf22eb7124dc35d2cb783d88580d4c16bff3d",
+  "week": 10,
+  "stats_through": "2026-12-25",
+  "updated_utc": "2026-12-26 15:19",
+  "rows": 505,
+  "player_games": 10069,
+  "stats_sha256": "ee5cbfd9f10fb88ffeee058778e7bddf365be2bd489390d042226ed7a7e276a2",
   "previous_run": {
-    "week": 8,
-    "stats_through": "2026-12-10",
-    "stats_sha256": "5c65ffe07eac70fb12bdc93856b31cb631d6be7c3efcf708f7f5307f25d3b3eb",
-    "rows": 492,
-    "updated_utc": "2026-12-12 15:19"
+    "week": 9,
+    "stats_through": "2026-12-18",
+    "stats_sha256": "09f944bc8b7b2306c29f94a2437bf22eb7124dc35d2cb783d88580d4c16bff3d",
+    "rows": 499,
+    "updated_utc": "2026-12-19 15:19"
   }
 }

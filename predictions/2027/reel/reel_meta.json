@@ -1,49 +1,49 @@
 {
   "sport": "nba",
   "season": 2027,
-  "through_week": 9,
-  "stats_through": "2026-12-18",
+  "through_week": 10,
+  "stats_through": "2026-12-25",
   "story_type": "top5_climber",
-  "hook": "No. 9 → No. 4 in 3 weeks",
-  "reason": "Jayson Tatum climbed 2 spots into the top 5",
+  "hook": "No. 19 → No. 5 in 7 weeks",
+  "reason": "Cooper Flagg climbed 2 spots into the top 5",
   "player": {
-    "player_name": "Jayson Tatum",
-    "team": "BOS",
+    "player_name": "Cooper Flagg",
+    "team": "DAL",
     "position": "SF",
-    "player_key": "jayson_tatum_bos"
+    "player_key": "cooper_flagg_dal"
   },
-  "prev_rank": 6,
-  "cur_rank": 4,
-  "season_ranks": "Week 2: No. 5, Week 3: No. 3, Week 4: No. 3, Week 5: No. 7, Week 6: No. 9, Week 7: No. 6, Week 8: No. 6",
-  "compare_week": 6,
+  "prev_rank": 7,
+  "cur_rank": 5,
+  "season_ranks": "Week 2: No. 7, Week 3: No. 19, Week 4: No. 14, Week 5: No. 14, Week 6: No. 10, Week 7: No. 8, Week 8: No. 7, Week 9: No. 7",
+  "compare_week": 3,
   "stat_chips": [
     {
-      "label": "BOS record",
-      "value": "12-7 → 20-8"
+      "label": "DAL record",
+      "value": "5-4 → 18-11"
     },
     {
-      "label": "East rank",
-      "value": "No. 4 → No. 1"
-    },
-    {
-      "label": "PPG",
-      "value": "26.9 → 27.4"
+      "label": "West rank",
+      "value": "No. 10 → No. 6"
     },
     {
       "label": "APG",
-      "value": "6.7 → 7.0"
+      "value": "6.4 → 7.9"
+    },
+    {
+      "label": "SPG",
+      "value": "2.3 → 2.1"
     }
   ],
-  "question": "Can Tatum pass Giannis for the top 3?",
+  "question": "Can Cooper Flagg crack the top 3?",
   "script_frame": {
-    "window": "the last three weeks (Week 6 to Week 9), his last eight games",
-    "start_rank": 9,
-    "driver": "team",
-    "opener": "Here's why.",
+    "window": "the last seven weeks (Week 3 to Week 10), his last 20 games",
+    "start_rank": 19,
+    "driver": "player",
+    "opener": "The reason?",
     "crossed": [
-      "Tyrese Maxey",
-      "Cade Cunningham",
-      "Karl-Anthony Towns"
+      "Jaylen Brown",
+      "Ty Jerome",
+      "Ajay Mitchell"
     ],
     "milestone": "top 3",
     "milestone_player": "Giannis Antetokounmpo"
@@ -51,20 +51,20 @@
   "first_draft_problems": [],
   "rewritten": false,
   "captions": [],
-  "instagram_caption": "Can Tatum pass Giannis for the top 3? Jayson Tatum climbed from No. 9 to No. 4 on our MVP board in three weeks. Full board at stingercollectibles.com.",
+  "instagram_caption": "Can Cooper Flagg crack the top 3? He climbed from No. 19 to No. 5 on our NBA MVP board in seven weeks. Full board at stingercollectibles.com.",
   "hashtags": [
     "#StingerNBA",
-    "#JaysonTatum",
+    "#CooperFlagg",
     "#NBAMVP",
     "#MVPRace",
-    "#DifferentHere"
+    "#MFFL"
   ],
   "script_model": "claude-opus-5-5",
-  "script_words": 49,
+  "script_words": 48,
   "warnings": [],
   "video": "reel_latest.mp4",
   "duration_s": 21,
   "release_tag": "reel-latest",
-  "release_asset": "nba_reel_2027_wk09.mp4",
-  "updated_utc": "2026-12-19 15:20"
+  "release_asset": "nba_reel_2027_wk10.mp4",
+  "updated_utc": "2026-12-26 15:20"
 }

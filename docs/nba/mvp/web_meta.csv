@@ -1,2 +1,2 @@
 ﻿season,season_end_year,week_label_current,week_label_prior,last_updated_utc,model_version,notes
-2026-27,2027,Week 9,Week 8,2026-12-19T15:19:26Z,ridge_np_v2_hybrid_team,Ridge (numpy) predicts vote_share; blended with team win% + conf rank. Basketball-Reference stats.
+2026-27,2027,Week 10,Week 9,2026-12-26T15:19:22Z,ridge_np_v2_hybrid_team,Ridge (numpy) predicts vote_share; blended with team win% + conf rank. Basketball-Reference stats.

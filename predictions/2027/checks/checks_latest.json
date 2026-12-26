@@ -1,14 +1,14 @@
 {
-  "status": "WARN",
+  "status": "PASS",
   "sport": "NBA",
   "season": 2027,
-  "week": 9,
-  "stats_through": "2026-12-18",
-  "as_of": "2026-12-19",
-  "checked_utc": "2026-12-19 15:19",
+  "week": 10,
+  "stats_through": "2026-12-25",
+  "as_of": "2026-12-26",
+  "checked_utc": "2026-12-26 15:19",
   "board": {
-    "week": 9,
-    "updated_utc": "2026-12-19 15:19"
+    "week": 10,
+    "updated_utc": "2026-12-26 15:19"
   },
   "thresholds": {
     "FRESHNESS_MAX_LAG_DAYS": 1,
@@ -22,34 +22,29 @@
     {
       "name": "freshness",
       "status": "PASS",
-      "summary": "Stats through 2026-12-18; ESPN's last completed games 2026-12-18 (lag 1 d)",
+      "summary": "Stats through 2026-12-25; ESPN's last completed games 2026-12-25 (lag 1 d)",
       "messages": [
         {
           "level": "PASS",
-          "text": "Stats through 2026-12-18; ESPN's last completed games 2026-12-18."
+          "text": "Stats through 2026-12-25; ESPN's last completed games 2026-12-25."
         }
       ],
       "details": {
-        "as_of": "2026-12-19",
+        "as_of": "2026-12-26",
         "lag_days": 1,
-        "stats_through": "2026-12-18",
-        "independent_last_game": "2026-12-18"
+        "stats_through": "2026-12-25",
+        "independent_last_game": "2026-12-25"
       }
     },
     {
       "name": "exclusions",
       "status": "PASS",
-      "summary": "239 excluded (min_team_game_share 184, min_minutes 54, league_average_row 1); 0 unconfigured",
-      "messages": [
-        {
-          "level": "INFO",
-          "text": "Last week's No. 10 Cade Cunningham (DET) left the pool by rule: min_team_game_share (MIN_TEAM_GAME_SHARE 0.6)."
-        }
-      ],
+      "summary": "240 excluded (min_team_game_share 188, min_minutes 51, league_average_row 1); 0 unconfigured",
+      "messages": [],
       "details": {
         "counts": {
-          "min_team_game_share": 184,
-          "min_minutes": 54,
+          "min_team_game_share": 188,
+          "min_minutes": 51,
           "league_average_row": 1
         },
         "unconfigured": []
@@ -57,18 +52,9 @@
     },
     {
       "name": "coverage",
-      "status": "WARN",
-      "summary": "10 leaders: 8 OK, 2 WARN",
-      "messages": [
-        {
-          "level": "WARN",
-          "text": "Points per game No. 3 Shai Gilgeous-Alexander (OKC, 30.7): rank 16 (below 15)."
-        },
-        {
-          "level": "WARN",
-          "text": "Points per game No. 4 Scottie Barnes (TOR, 28.1): rank 25 (below 15)."
-        }
-      ],
+      "status": "PASS",
+      "summary": "10 leaders: 10 OK",
+      "messages": [],
       "details": {
         "leaders": [
           {
@@ -76,7 +62,7 @@
             "pos": 1,
             "leader": "Luka Doncic",
             "team": "LAL",
-            "value": 36.4,
+            "value": 36.0,
             "status": "OK",
             "note": "rank 2",
             "match": "name+team",
@@ -87,7 +73,7 @@
             "pos": 2,
             "leader": "Victor Wembanyama",
             "team": "SA",
-            "value": 32.0,
+            "value": 31.9,
             "status": "OK",
             "note": "rank 1",
             "match": "name+team",
@@ -99,39 +85,39 @@
             "leader": "Shai Gilgeous-Alexander",
             "team": "OKC",
             "value": 30.7,
-            "status": "WARN",
-            "note": "rank 16 (below 15)",
+            "status": "OK",
+            "note": "rank 8",
             "match": "name+team",
             "model_name": "Shai Gilgeous-Alexander"
           },
           {
             "stat": "Points per game",
             "pos": 4,
-            "leader": "Scottie Barnes",
-            "team": "TOR",
-            "value": 28.1,
-            "status": "WARN",
-            "note": "rank 25 (below 15)",
-            "match": "name+team",
-            "model_name": "Scottie Barnes"
-          },
-          {
-            "stat": "Points per game",
-            "pos": 5,
             "leader": "Jayson Tatum",
             "team": "BOS",
-            "value": 27.4,
+            "value": 27.8,
             "status": "OK",
             "note": "rank 4",
             "match": "name+team",
             "model_name": "Jayson Tatum"
           },
           {
+            "stat": "Points per game",
+            "pos": 5,
+            "leader": "Giannis Antetokounmpo",
+            "team": "MIA",
+            "value": 27.2,
+            "status": "OK",
+            "note": "rank 3",
+            "match": "name+team",
+            "model_name": "Giannis Antetokounmpo"
+          },
+          {
             "stat": "Efficiency per game",
             "pos": 1,
             "leader": "Victor Wembanyama",
             "team": "SA",
-            "value": 38.7,
+            "value": 38.0,
             "status": "OK",
             "note": "rank 1",
             "match": "name+team",
@@ -142,7 +128,7 @@
             "pos": 2,
             "leader": "Giannis Antetokounmpo",
             "team": "MIA",
-            "value": 34.0,
+            "value": 33.4,
             "status": "OK",
             "note": "rank 3",
             "match": "name+team",
@@ -153,7 +139,7 @@
             "pos": 3,
             "leader": "Luka Doncic",
             "team": "LAL",
-            "value": 33.0,
+            "value": 32.5,
             "status": "OK",
             "note": "rank 2",
             "match": "name+team",
@@ -164,7 +150,7 @@
             "pos": 4,
             "leader": "Nikola Jokic",
             "team": "DEN",
-            "value": 33.0,
+            "value": 32.5,
             "status": "OK",
             "note": "rank 6",
             "match": "name+team",
@@ -173,70 +159,69 @@
           {
             "stat": "Efficiency per game",
             "pos": 5,
-            "leader": "Karl-Anthony Towns",
-            "team": "NY",
-            "value": 29.9,
+            "leader": "Cooper Flagg",
+            "team": "DAL",
+            "value": 30.9,
             "status": "OK",
-            "note": "rank 10",
+            "note": "rank 5",
             "match": "name+team",
-            "model_name": "Karl-Anthony Towns"
+            "model_name": "Cooper Flagg"
           }
         ],
         "leader_games": [
           [
             "Luka Doncic",
-            23,
-            23
+            25,
+            25
           ],
           [
             "Victor Wembanyama",
-            27,
-            27
+            30,
+            30
           ],
           [
             "Shai Gilgeous-Alexander",
-            26,
-            26
-          ],
-          [
-            "Scottie Barnes",
-            20,
-            20
+            30,
+            30
           ],
           [
             "Jayson Tatum",
-            25,
-            25
-          ],
-          [
-            "Victor Wembanyama",
-            27,
-            27
+            28,
+            28
           ],
           [
             "Giannis Antetokounmpo",
-            25,
-            25
+            29,
+            29
+          ],
+          [
+            "Victor Wembanyama",
+            30,
+            30
+          ],
+          [
+            "Giannis Antetokounmpo",
+            29,
+            29
           ],
           [
             "Luka Doncic",
-            23,
-            23
-          ],
-          [
-            "Nikola Jokic",
             25,
             25
           ],
           [
-            "Karl-Anthony Towns",
-            26,
-            26
+            "Nikola Jokic",
+            29,
+            29
+          ],
+          [
+            "Cooper Flagg",
+            28,
+            28
           ]
         ],
         "counts": {
-          "OK": 8,
-          "WARN": 2
+          "OK": 10
         }
       }
     }
